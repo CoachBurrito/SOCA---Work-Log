@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work Log — Simple Form</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Work Log</h1>
+    <p class="muted">Fill it out. Hit send. We’ll email it to the inbox you choose.</p>
+
+    <form id="workForm" class="card" novalidate>
+      <div class="grid-2">
+        <div>
+          <label for="staff">Your name</label>
+          <input id="staff" name="staff" type="text" required placeholder="e.g., Aaron Rhodes">
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="start">Start time</label>
+          <input id="start" name="start" type="time" required>
+        </div>
+        <div>
+          <label for="end">End time</label>
+          <input id="end" name="end" type="time" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select…</option>
+            <option>Installation</option>
+            <option>Maintenance</option>
+            <option>Client Call</option>
+            <option>Court</option>
+            <option>Admin</option>
+            <option>Travel</option>
+            <option>Training</option>
+            <option>Collections</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="client">Client / Case # (optional)</label>
+          <input id="client" name="client" type="text" placeholder="e.g., SM-12345">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="location">Location (optional)</label>
+          <input id="location" name="location" type="text" placeholder="office, field, court, etc.">
+        </div>
+        <div class="honeypot">
+          <label for="website">Leave this blank</label>
+          <input id="website" name="website" type="text" autocomplete="off">
+        </div>
+      </div>
+
+      <label for="notes">What did you do?</label>
+      <textarea id="notes" name="notes" rows="3" placeholder="Short description" required></textarea>
+
+      <div class="actions">
+        <button id="sendBtn" type="submit">Send</button>
+        <span id="status" class="status muted"></span>
+      </div>
+    </form>
+
+    <footer class="foot muted">
+      <small>Tip: If you don’t set a submit endpoint in <code>config.js</code>, we’ll open your email app with everything filled in.</small>
+    </footer>
+  </main>
+</body>
+</html>
